@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡A Todo Motor! Graduación de Alfonso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+  :root{
+    --negro:#0A0A0A;
+    --negro2:#1B1B1B;
+    --rojo:#E2231A;
+    --amarillo:#FFC907;
+    --azul:#1565C0;
+    --blanco:#FFFFFF;
+    --gris:#BDBDBD;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Oswald', sans-serif;
+    background:var(--negro);
+    color:var(--blanco);
+  }
+
+  .display{font-family:'Bungee', sans-serif;}
+  .anton{font-family:'Anton', sans-serif;}
+
+  /* ===== CHECKER STRIPS ===== */
+  .checker{
+    height:22px;
+    background-image:
+      linear-gradient(45deg, var(--negro) 25%, transparent 25%, transparent 75%, var(--negro) 75%),
+      linear-gradient(45deg, var(--negro) 25%, var(--blanco) 25%, var(--blanco) 75%, var(--negro) 75%);
+    background-size:22px 22px;
+    background-position:0 0, 11px 11px;
+  }
+
+  /* ===== HERO (CELULAR - FOTO VERTICAL SIN DESTELLOS) ===== */
+  .hero{
+    position:relative;
+    min-height:125vh;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    overflow:hidden;
+    text-align:center;
+    /* Quitamos los radial-gradient de destellos. Ahora solo queda el degradado oscuro y tu foto */
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.95) 95%),
+      url(ocho4.png); 
+    background-size: cover;
+    background-position: center top;
+    /* Se eliminó la propiedad animation */
+  }
+  
+  .hero-content{
+    position:relative;
+    z-index:2;
+    padding:0 22px 40px;
+    max-width:640px;
+  }
+
+  .ribbon{
+    display:inline-block;
+    background:var(--rojo);
+    color:var(--blanco);
+    font-family:'Anton', sans-serif;
+    font-size:0.85rem;
+    letter-spacing:2px;
+    padding:7px 22px;
+    transform:rotate(-2deg);
+    box-shadow:0 4px 0 #8c1510;
+    margin-bottom:-50px;
+    text-transform:uppercase;
+  }
+
+  .hero h1.name{
+    font-size:clamp(2.8rem, 12vw, 5.4rem);
+    line-height:0.95;
+    background:linear-gradient(180deg, #FFE27A 0%, var(--amarillo) 35%, var(--rojo) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 4px 0 #5a0d0a);
+    margin-bottom:8px;
+  }
+
+  .hero h2.evento{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(1.15rem, 3.6vw, 1.7rem);
+    color:var(--blanco);
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    text-shadow:0 2px 8px rgba(0,0,0,0.6);
+  }
+
+  .hero h2.evento span{color:var(--amarillo);}
+
+  .hero .subfrase{
+    color:#e6e6e6;
+    font-weight:500;
+    max-width:420px;
+    margin:14px auto 0;
+    font-size:0.96rem;
+    line-height:1.5;
+    text-shadow:0 1px 6px rgba(0,0,0,0.5);
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:18px; left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    color:rgba(255,255,255,0.65);
+    font-size:0.7rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+
+  /* =========================================================
+     CAMBIO AUTOMÁTICO A LA FOTO HORIZONTAL (SIN DESTELLOS)
+     ========================================================= */
+  
+  /* A partir de tablets (768px de ancho o más) */
+  @media (min-width: 768px) {
+    .hero {
+      min-height: 85vh;
+      /* Quitamos destellos aquí también */
+      background:
+        linear-gradient(180deg, rgba(10,10,10,0.1) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.95) 95%),
+        url(hori.png);
+      background-size: cover;
+      background-position: center center;
+    }
+  }
+
+  /* Para Computadoras/PC (1024px de ancho o más) */
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: 100vh;
+      align-items: center; 
+      justify-content: flex-end; 
+      padding-right: 8%;
+    }
+
+    .hero-content {
+      max-width: 480px;
+      text-align: left;
+      background: rgba(10, 10, 10, 0.6); 
+      padding: 40px;
+      border-radius: 8px;
+      backdrop-filter: blur(5px); 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .hero .subfrase {
+      margin: 14px 0 0;
+    }
+
+    .ribbon {
+      transform: rotate(-1deg);
+    }
+  }
+  /* ========================================================= */
+
+  .flame-divider{
+    display:flex;
+    justify-content:center;
+    padding-top:28px;
+    background:var(--negro);
+  }
+
+  .flame-divider svg{width:200px;}
+
+  /* ===== INFO GRID (poster style) ===== */
+  .info-zone{
+    padding:46px 18px 56px;
+    max-width:760px;
+    margin:0 auto;
+  }
+
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    border:3px solid var(--amarillo);
+    border-radius:4px;
+    overflow:hidden;
+  }
+
+  .info-cell{
+    background:var(--negro2);
+    padding:24px 14px;
+    text-align:center;
+    border-right:3px solid var(--amarillo);
+  }
+
+  .info-cell:last-child{border-right:none;}
+
+  .info-cell h3{
+    font-family:'Anton', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:2px;
+    color:var(--rojo);
+    margin-bottom:10px;
+  }
+
+  .info-cell .big{
+    font-family:'Bungee', sans-serif;
+    font-size:1.5rem;
+    color:var(--blanco);
+    line-height:1.2;
+  }
+
+  .info-cell .small{
+    display:block;
+    font-size:0.78rem;
+    color:var(--gris);
+    font-weight:500;
+    margin-top:4px;
+  }
+
+  @media (max-width:560px){
+    .info-grid{grid-template-columns:1fr;}
+    .info-cell{border-right:none; border-bottom:3px solid var(--amarillo);}
+    .info-cell:last-child{border-bottom:none;}
+  }
+
+  /* ===== COUNTDOWN ===== */
+  .countdown-zone{
+    text-align:center;
+    padding:10px 20px 56px;
+  }
+
+  .countdown-zone h2{
+    font-family:'Anton', sans-serif;
+    font-size:1.6rem;
+    color:var(--amarillo);
+    text-transform:uppercase;
+    margin-bottom:30px;
+    letter-spacing:1px;
+  }
+
+  .dials{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  .dial{
+    background:var(--negro2);
+    border:3px solid var(--rojo);
+    border-radius:6px;
+    width:78px;
+    padding:14px 0;
+  }
+
+  .dial .num{
+    font-family:'Bungee', sans-serif;
+    font-size:1.7rem;
+    color:var(--amarillo);
+  }
+
+  .dial .lab{
+    font-size:0.62rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--gris);
+    margin-top:4px;
+  }
+
+  /* ===== BIG CAR BAND ===== */
+  .car-band{
+    position:relative;
+    padding:50px 20px 0;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .car-band h2{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(1.5rem, 5vw, 2.2rem);
+    color:var(--blanco);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+
+  .car-band h2 span{color:var(--rojo);}
+
+  .car-band p{color:var(--gris); max-width:440px; margin:0 auto 20px;}
+
+  .car-big{
+    width:min(560px, 100%);
+    margin:0 auto;
+    display:block;
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery-zone{
+    max-width:760px;
+    margin:0 auto;
+    padding:50px 18px 60px;
+  }
+
+  .gallery-zone h2{
+    font-family:'Anton', sans-serif;
+    text-align:center;
+    font-size:1.7rem;
+    text-transform:uppercase;
+    color:var(--blanco);
+    margin-bottom:8px;
+  }
+
+  .gallery-zone .sub{
+    text-align:center;
+    color:var(--gris);
+    margin-bottom:30px;
+    font-size:0.95rem;
+  }
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+  }
+
+  .gallery-grid .ph{
+    aspect-ratio:1;
+    border:2px solid var(--amarillo);
+    border-radius:4px;
+    background:repeating-linear-gradient(45deg, #1b1b1b 0 10px, #242424 10px 20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gris);
+    font-size:0.72rem;
+    text-align:center;
+    padding:8px;
+  }
+
+  .gallery-grid .ph:nth-child(3n){border-color:var(--rojo);}
+  .gallery-grid .ph:nth-child(3n+2){border-color:var(--azul);}
+
+  /* ===== MAP ===== */
+  .map-zone{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 18px 60px;
+  }
+
+  .map-zone h2{
+    font-family:'Anton', sans-serif;
+    text-align:center;
+    font-size:1.7rem;
+    text-transform:uppercase;
+    color:var(--blanco);
+    margin-bottom:8px;
+  }
+
+  .map-zone .sub{
+    text-align:center;
+    color:var(--gris);
+    margin-bottom:24px;
+    font-size:0.95rem;
+  }
+
+  .map-card{
+    border:3px solid var(--amarillo);
+    border-radius:6px;
+    overflow:hidden;
+  }
+
+  .map-card iframe{
+    width:100%;
+    height:300px;
+    border:0;
+    display:block;
+    filter:grayscale(0.3) contrast(1.05);
+  }
+
+  .map-footer{
+    background:var(--negro2);
+    padding:16px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  .map-footer .addr{font-weight:600; font-size:0.92rem;}
+  .map-footer .addr span{display:block; color:var(--gris); font-size:0.8rem; font-weight:400; margin-top:2px;}
+
+  .btn-link{
+    color:var(--amarillo);
+    font-weight:700;
+    font-size:0.82rem;
+    text-decoration:none;
+    border-bottom:1px solid var(--amarillo);
+    white-space:nowrap;
+  }
+
+  /* ===== DRESS CODE ===== */
+  .dress-zone{
+    background:var(--negro2);
+    text-align:center;
+    padding:54px 20px;
+    position:relative;
+overflow:hidden;
+  }
+
+  .dress-zone h2{
+    font-family:'Anton', sans-serif;
+    font-size:1.6rem;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+
+  .dress-zone p.sub{color:var(--gris); margin-bottom:30px;}
+
+  .swatches{
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+
+  .swatch .dot{
+    width:40px; height:40px;
+    border-radius:50%;
+    margin:0 auto 8px;
+    border:3px solid var(--blanco);
+  }
+
+  .dot.r{background:var(--rojo);}
+  .dot.a{background:var(--azul);}
+  .dot.y{background:var(--amarillo);}
+  .dot.n{background:#000; border-color:#555;}
+
+  .swatch .lab{font-size:0.78rem; color:var(--gris);}
+
+  /* ===== RSVP ===== */
+  .rsvp-zone{
+    text-align:center;
+    padding:60px 20px 70px;
+  }
+
+  .rsvp-zone h2{
+    font-family:'Bungee', sans-serif;
+    font-size:clamp(1.6rem, 5vw, 2.3rem);
+    color:var(--amarillo);
+    margin-bottom:10px;
+  }
+
+  .rsvp-zone p{color:var(--gris); margin-bottom:28px;}
+
+  .btn-primary{
+    display:inline-block;
+    background:var(--rojo);
+    color:var(--blanco);
+    font-family:'Anton', sans-serif;
+    letter-spacing:1px;
+    font-size:1rem;
+    text-transform:uppercase;
+    padding:16px 36px;
+    border-radius:6px;
+    text-decoration:none;
+    box-shadow:0 6px 0 #8c1510;
+  }
+
+  .btn-primary:active{transform:translateY(3px); box-shadow:0 3px 0 #8c1510;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--negro);
+    text-align:center;
+    padding:26px 20px;
+    color:var(--gris);
+    font-size:0.85rem;
+    letter-spacing:1px;
+  }
+.flags{
+    width:100%;
+    display:flex;
+    justify-content:space-evenly;
+    align-items:flex-start;
+    padding:15px 0;
+    background:#111;
+}
+
+.flags span{
+
+    width:0;
+    height:0;
+
+    border-left:18px solid transparent;
+    border-right:18px solid transparent;
+    border-top:32px solid #ff3b30;
+
+    animation:wave 1.8s ease-in-out infinite;
+    transform-origin:top center;
+}
+
+.flags span:nth-child(even){
+    border-top-color:#FFD600;
+}
+
+.flags span:nth-child(3n){
+    border-top-color:#1565C0;
+}
+
+.flags span:nth-child(odd){
+    animation-delay:.2s;
+}
+
+.flags span:nth-child(4n){
+    animation-delay:.5s;
+}
+
+@keyframes wave{
+
+0%{
+transform:rotate(-8deg);
+}
+
+50%{
+transform:rotate(8deg);
+}
+
+100%{
+transform:rotate(-8deg);
+}
+
+}
+.lambo{
+
+    position:relative;
+    overflow:hidden;
+    height:220px;
+    margin-top:40px;
+}
+
+.lambo img{
+
+    position:absolute;
+    bottom:0;
+
+    width:320px;
+
+    animation:drive 10s linear infinite;
+}
+.lambo img{
+
+    animation:
+        drive 10s linear infinite,
+        bounce .35s ease-in-out infinite;
+}
+@keyframes drive{
+
+0%{
+
+right:-350px;
+transform:translateX(0);
+
+}
+
+85%{
+
+right:100%;
+
+}
+
+100%{
+
+right:100%;
+
+}
+
+}
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-4px);
+
+}
+
+}
+.lambo .car2{
+  animation-delay: -5s, 0s;
+}
+
+.particles{
+
+position:absolute;
+
+inset:0;
+
+pointer-events:none;
+
+overflow:hidden;
+
+}
+
+.particles span{
+
+position:absolute;
+
+width:10px;
+
+height:10px;
+
+border-radius:50%;
+
+background:white;
+
+opacity:.5;
+
+animation:float 8s linear infinite;
+
+}
+
+.particles span:nth-child(1){left:10%;animation-delay:0s;}
+.particles span:nth-child(2){left:25%;animation-delay:1s;}
+.particles span:nth-child(3){left:40%;animation-delay:2s;}
+.particles span:nth-child(4){left:55%;animation-delay:3s;}
+.particles span:nth-child(5){left:70%;animation-delay:4s;}
+.particles span:nth-child(6){left:80%;animation-delay:5s;}
+.particles span:nth-child(7){left:90%;animation-delay:6s;}
+.particles span:nth-child(8){left:95%;animation-delay:7s;}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(100vh) scale(0);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:.8;
+
+}
+
+100%{
+
+transform:translateY(-100px) scale(1.4);
+
+opacity:0;
+
+}
+
+}
+/*=========================
+IMAGEN GRADUACIÓN
+=========================*/
+
+.graduacion-img{
+
+    display:block;
+
+    width:420px;
+
+    max-width:90%;
+
+    margin:25px auto -50px;
+
+    animation:fadeDown 1.2s ease;
+
+}
+
+/*=========================
+IMAGEN ALFONSO
+=========================*/
+
+.alfonso-img{
+
+    display:block;
+
+    width:500px;
+
+    max-width:95%;
+
+    margin:0 auto 15px;
+
+    animation:zoomIn 1.4s ease;
+
+    filter:
+        drop-shadow(0 0 12px rgba(255,255,255,.35))
+        drop-shadow(0 0 25px rgba(255,215,0,.25));
+
+}
+@keyframes fadeDown{
+
+0%{
+
+opacity:0;
+transform:translateY(-40px);
+
+}
+
+100%{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes zoomIn{
+
+0%{
+
+opacity:0;
+transform:scale(.7);
+
+}
+
+100%{
+
+opacity:1;
+transform:scale(1);
+
+}
+}
+.graduacion-img,
+.alfonso-img{
+
+    animation:
+        glowImage 3s ease-in-out infinite;
+
+}
+
+@keyframes glowImage{
+
+0%,100%{
+
+filter:
+drop-shadow(0 0 8px rgba(255,255,255,.3))
+drop-shadow(0 0 18px rgba(255,215,0,.25));
+
+}
+
+50%{
+
+filter:
+drop-shadow(0 0 18px rgba(255,255,255,.8))
+drop-shadow(0 0 35px rgba(255,215,0,.5));
+
+}
+
+}
+.wheel-deco{
+  position:absolute;
+  top:50%;
+  width:240px;
+  height:240px;
+  transform:translateY(-50%);
+  z-index:0;
+  pointer-events:none;
+  opacity:0.9;
+}
+
+.wheel-deco img{
+  width:100%;
+  height:100%;
+  display:block;
+  animation:spinWheel 4s linear infinite;
+}
+
+.wheel-left{left:-120px;}
+.wheel-right{right:-120px;}
+
+@keyframes spinWheel{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+.dress-zone .inner-content{
+  position:relative;
+  z-index:1;
+}
+
+@media (max-width:600px){
+  .wheel-deco{width:140px; height:140px;}
+  .wheel-left{left:-70px;}
+  .wheel-right{right:-70px;}
+}
+.zoomable{
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+.zoomable:hover{
+  transform: scale(1.04);
+}
+
+.lightbox-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  cursor: zoom-out;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.lightbox-overlay.active{
+  display: flex;
+  opacity: 1;
+}
+
+.lightbox-overlay img{
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  transform: scale(0.85);
+  transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
+}
+
+.lightbox-overlay.active img{
+  transform: scale(1);
+}
+  footer b{color:var(--amarillo); font-family:'Bungee', sans-serif; font-size:0.95rem;}
+</style>
+</head>
+<body>
+
+<div class="checker"></div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+
+    <div class="hero-content">
+
+        <div class="ribbon">
+            🏁 ¡Enciendan los motores!
+        </div>
+
+        <!-- Imagen Graduación -->
+        <img src="name.png"
+             class="graduacion-img"
+             alt="Graduación de Kinder">
+
+        <!-- Imagen Alfonso -->
+        <img src="kinder.png"
+             class="alfonso-img"
+             alt="Alfonso">
+
+        <p class="subfrase">
+            Acompáñanos a celebrar a toda velocidad este gran logro.
+            ¡Una carrera de risas, juegos y mucha diversión nos espera!
+        </p>
+
+    </div>
+
+    <div class="scroll-cue">
+        Desliza ↓
+    </div>
+
+</div>
+<div class="particles">
+
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+<div class="flame-divider">
+  <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 45 Q15 20 28 30 Q30 10 45 18 Q48 2 62 14 Q70 0 80 16 Q92 4 95 22 Q108 12 112 30 Q120 18 130 32 Q140 18 150 34 Q160 24 170 38 Q178 28 190 45 Z" fill="#E2231A"/>
+    <path d="M40 45 Q44 28 55 34 Q58 18 70 26 Q76 14 85 26 Q96 18 100 32 Q108 26 112 38 Z" fill="#FFC907"/>
+  </svg>
+</div>
+
+<div class="checker"></div>
+<div class="flags">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+<!-- ===== INFO GRID ===== -->
+<div class="info-zone">
+  <div class="info-grid">
+    <div class="info-cell">
+      <h3>Fecha</h3>
+      <div class="big">17<br>AGO</div>
+      <span class="small">Lunes · 2026</span>
+    </div>
+    <div class="info-cell">
+      <h3>Lugar</h3>
+      <div class="big" style="font-size:1.15rem;">Quinta Luna</div>
+      <span class="small">Salón de fiestas</span>
+    </div>
+    <div class="info-cell">
+      <h3>Hora</h3>
+      <div class="big">6 - 12</div>
+      <span class="small">P.M.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COUNTDOWN ===== -->
+<div class="countdown-zone">
+  <h2>Faltan pocas vueltas</h2>
+  <div class="dials" id="countdown">
+    <div class="dial"><div class="num" id="cd-dias">--</div><div class="lab">Días</div></div>
+    <div class="dial"><div class="num" id="cd-horas">--</div><div class="lab">Hrs</div></div>
+    <div class="dial"><div class="num" id="cd-min">--</div><div class="lab">Min</div></div>
+    <div class="dial"><div class="num" id="cd-seg">--</div><div class="lab">Seg</div></div>
+  </div>
+</div>
+
+<div class="checker"></div>
+
+<!-- ===== BIG CAR BAND ===== -->
+<div class="car-band">
+  <h2>Un campeón <span>se graduó</span></h2>
+  <p>Después de un año lleno de aprendizaje, Alfonso cruzó la meta del kinder. ¡Vamos a celebrarlo en grande!</p>
+  <div class="lambo">
+    <img src="CASR.gif" class="car1">
+  <img src="CASR.gif" class="car2">
+</div>
+</div>
+
+<div class="checker"></div>
+<div class="flags">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+<!-- ===== GALLERY ===== -->
+<div class="gallery-zone">
+  <h2>Galería</h2>
+  <p class="sub">Momentos de Alfonso</p>
+  <div class="gallery-grid">
+    <div class="ph"> <img src="uno.png" class="zoomable" onclick="abrirLightbox(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+    <div class="ph"><img src="dos.png" class="zoomable" onclick="abrirLightbox(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+    <div class="ph"><img src="cuatro.png"class="zoomable" onclick="abrirLightbox(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+    <div class="ph"><img src="cinco.png" class="zoomable" onclick="abrirLightbox(this.src)"style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+    <div class="ph"><img src="seis.png"class="zoomable" onclick="abrirLightbox(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+    <div class="ph"><img src="siete.png"class="zoomable" onclick="abrirLightbox(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+  </div>
+</div>
+
+<!-- ===== MAP ===== -->
+<div class="map-zone">
+  <h2>Cómo llegar</h2>
+  <p class="sub">Te esperamos en Quinta Luna</p>
+  <div class="map-card">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3525.2788559569153!2d-101.22350962392969!3d27.924095315897226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x868add6387f4b18b%3A0x13b85680300bc91f!2sQUINTA%20LUNA!5e0!3m2!1ses-419!2smx!4v1782496165760!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="map-footer">
+      <div class="addr">Quinta Luna<span>Profesor Lázaro Vázquez 2998 colonia magisterial, 26890 Nueva Rosita, Coah.</span></div>
+      <a class="btn-link" href="https://maps.app.goo.gl/YjG3dUBHvGhhBj7m8" target="_blank" rel="noopener">Abrir en Maps →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DRESS CODE ===== -->
+<div class="dress-zone">
+   <div class="wheel-deco wheel-left"><img src="llanta.png" alt=""></div>
+  <div class="wheel-deco wheel-right"><img src="llanta.png" alt=""></div>
+  <div class="inner-content"> 
+  <h2 class="anton">Código de vestimenta</h2>
+  <p class="sub">Casual</p>
+  <p class="sub">No olvides traer ropa para alberca y toalla.</p>
+  </div>
+</div>
+
+<div class="checker"></div>
+
+<!-- ===== RSVP ===== -->
+<div class="rsvp-zone">
+  <h2 class="display">¡Te esperamos!</h2>
+  <p>Confirma tu asistencia antes del 01 de agosto de 2026</p>
+  <a class="btn-primary" href="https://wa.link/9bcv8u" target="_blank" rel="noopener">Confirmar asistencia</a>
+</div>
+
+<div class="checker"></div>
+
+<footer>
+  Con cariño te espera la familia de · <b>Alfonso</b> · 17.08.2026
+</footer>
+
+<script>
+  const fecha = new Date("2026-08-17T16:00:00");
+
+  function actualizar(){
+    const ahora = new Date();
+    let diff = fecha - ahora;
+
+    if(diff < 0){
+      ["cd-dias","cd-horas","cd-min","cd-seg"].forEach(id => document.getElementById(id).textContent = "🏁");
+      return;
+    }
+
+    const dias = Math.floor(diff / (1000*60*60*24));
+    const horas = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const min = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seg = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById('cd-dias').textContent = dias;
+    document.getElementById('cd-horas').textContent = horas.toString().padStart(2,'0');
+    document.getElementById('cd-min').textContent = min.toString().padStart(2,'0');
+    document.getElementById('cd-seg').textContent = seg.toString().padStart(2,'0');
+  }
+
+  actualizar();
+  setInterval(actualizar, 1000);
+</script>
+<div class="lightbox-overlay" id="lightbox" onclick="cerrarLightbox()">
+  <img src="" id="lightbox-img">
+</div>
+
+<script>
+function abrirLightbox(src){
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('active');
+}
+function cerrarLightbox(){
+  document.getElementById('lightbox').classList.remove('active');
+}
+</script>
+</body>
+</html>
